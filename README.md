@@ -8,7 +8,7 @@ An unsupervised learning project that groups **167 countries** by socio-economic
 ![Plotly](https://img.shields.io/badge/Maps-Plotly-3F4F75?style=flat-square)
 ![Task](https://img.shields.io/badge/Task-Clustering%20%2B%20PCA-6A5ACD?style=flat-square)
 
-## 📦 Dataset
+## Dataset
 
 `Country-data.csv`: **167 countries × 10 columns**, with no missing values.
 
@@ -25,7 +25,7 @@ An unsupervised learning project that groups **167 countries** by socio-economic
 | `total_fer` | Number of children born per woman |
 | `gdpp` | GDP per capita |
 
-## 🔄 Workflow
+## Workflow
 
 1. **EDA:** pair plot, box plots, distributions, correlation heatmap, top 5 / bottom 5 countries per indicator, and world choropleth maps.
 2. **Scaling:** `StandardScaler` on the 9 numeric features.
@@ -35,7 +35,7 @@ An unsupervised learning project that groups **167 countries** by socio-economic
 6. **Mapping:** each result is shown on a world map, colored by help priority.
 7. **Validation:** classifiers are trained to predict the K-Means cluster from the raw indicators.
 
-## 🧮 PCA
+## PCA
 
 | Components | Cumulative variance explained |
 |:---:|:---:|
@@ -48,7 +48,7 @@ An unsupervised learning project that groups **167 countries** by socio-economic
 - **PC1 (46% of variance)** is an overall **development axis**. `life_expec`, `income`, and `gdpp` load positively, and `child_mort` and `total_fer` load negatively, so a higher PC1 means a more developed country.
 - **PC2 (17%)** mainly captures **trade openness**, driven by `imports` and `exports`.
 
-## 📊 Results
+## Results
 
 | Model | Clusters | Silhouette | Calinski-Harabasz | Cluster sizes |
 |-------|:--------:|:----------:|:-----------------:|---------------|
@@ -71,7 +71,7 @@ Notes on the results:
 - **Mini-Batch K-Means** gives a three-tier view with a Silhouette (0.32) close to the best (0.33). Its tiers line up with the development axis (PC1 centers of −2.41, +0.36, and +2.83): **Help Needed** (48 countries), **Might Need Help** (87), and **No Help Needed** (32).
 - **DBSCAN** finds three dense groups but labels 56 countries (about a third) as noise or outliers, and it has the lowest Silhouette.
 
-### 🌲 Cluster validation
+### Cluster validation
 
 Five classifiers were trained to predict the K-Means cluster from the original indicators (80/20 split, 34 test countries):
 
@@ -81,7 +81,7 @@ Five classifiers were trained to predict the K-Means cluster from the original i
 
 High accuracy shows the clusters are clearly defined by the raw indicators.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 CountriesClustering/
@@ -89,7 +89,7 @@ CountriesClustering/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Clone the repository:
    ```bash
@@ -113,10 +113,14 @@ CountriesClustering/
 
 > Newer seaborn versions deprecate `sns.distplot` and the `size` argument of `sns.pairplot`. If you hit warnings or errors, replace them with `histplot`/`displot` and `height`.
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 - Apply PCA before clustering and interpret the components
 - Compare centroid-based, hierarchical, model-based, and density-based clustering
 - Choose the number of clusters with elbow, Silhouette, and Calinski-Harabasz methods
 - Tune DBSCAN with a k-distance plot and a parameter grid search
 - Communicate clustering results with choropleth maps
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0). See the [LICENSE](LICENSE) file for details.
